@@ -2,35 +2,33 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CFBundleName</key>
-	<string>Net Lights</string>
 	<key>CFBundleDisplayName</key>
 	<string>Net Lights</string>
-	<key>CFBundleIdentifier</key>
-	<string>io.github.mauriziojj.netlights</string>
 	<key>CFBundleExecutable</key>
 	<string>NetLights</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
-	<key>CFBundlePackageType</key>
-	<string>APPL</string>
+	<key>CFBundleIdentifier</key>
+	<string>io.github.mauriziojj.netlights</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
-	<!-- Without this the bundle never reaches the window server, so no menu-bar item appears. -->
-	<key>NSPrincipalClass</key>
-	<string>NSApplication</string>
+	<key>CFBundleName</key>
+	<string>Net Lights</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0</string>
+	<string>1.0.1</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>2</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>14.0</string>
-	<!-- Menu bar only: no Dock icon, no window. -->
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>Net Lights asks your menu-bar manager to show the hidden Tailscale menu when you click the light.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 MaurizioJJ. MIT License.</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
 </dict>
 </plist>
