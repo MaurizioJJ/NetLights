@@ -145,6 +145,9 @@ final class NetLights: NSObject, NSApplicationDelegate, CWEventDelegate {
         let process = Process()
         process.executableURL = cli
         process.arguments = ["status", "--json"]
+        // Without a TERM variable (an app opened at login has none) the
+        // Tailscale binary starts as the GUI and prints no status.
+        process.environment = ProcessInfo.processInfo.environment.merging(["TAILSCALE_BE_CLI": "1"]) { $1 }
         let pipe = Pipe()
         process.standardOutput = pipe
         process.standardError = FileHandle.nullDevice
