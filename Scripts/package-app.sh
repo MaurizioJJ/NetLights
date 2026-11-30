@@ -8,6 +8,8 @@ set -eu
 
 cd "$(dirname "$0")/.."
 swift run NetLightsChecks
+check=$(mktemp -d)/updater-check
+swiftc -parse-as-library Sources/NetLights/Updater.swift Scripts/UpdaterCheck.swift -o "$check" && "$check"
 out="${NETLIGHTS_OUTPUT:-}"
 if [ -n "$out" ]; then
     swift build -c release --product NetLights --arch arm64 --arch x86_64
@@ -25,6 +27,8 @@ cp "$bin/NetLights" "$app/Contents/MacOS/NetLights"
 # Strip debug info: it holds the build machine's source paths.
 strip -S -x "$app/Contents/MacOS/NetLights"
 cp Packaging/Info.plist "$app/Contents/Info.plist"
+# The download build updates itself from the GitHub releases.
+[ -z "$out" ] || /usr/libexec/PlistBuddy -c "Add :UpdateRepo string MaurizioJJ/NetLights" "$app/Contents/Info.plist"
 
 # App icon: draw the 1024 px master, then every size iconutil needs.
 iconset=$(mktemp -d)/AppIcon.iconset

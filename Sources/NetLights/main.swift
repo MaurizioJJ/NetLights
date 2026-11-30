@@ -37,6 +37,7 @@ final class NetLights: NSObject, NSApplicationDelegate, CWEventDelegate {
     private var timer: Timer?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        Updater.shared.start()
         // Fixed names let Bartender remember each item's place.
         tailscaleItem.autosaveName = "NetLightsTailscale"
         wifiItem.autosaveName = "NetLightsWiFi"
@@ -234,6 +235,7 @@ final class NetLights: NSObject, NSApplicationDelegate, CWEventDelegate {
         let login = menu.addItem(withTitle: "Open at Login", action: #selector(toggleLogin), keyEquivalent: "")
         login.target = self
         login.state = SMAppService.mainApp.status == .enabled ? .on : .off
+        Updater.shared.addMenuItems(to: menu)
         menu.addItem(.separator())
         menu.addItem(withTitle: "About Net Lights", action: #selector(showAbout), keyEquivalent: "").target = self
         menu.addItem(withTitle: "Help and Source Code…", action: #selector(openRepository), keyEquivalent: "").target = self

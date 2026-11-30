@@ -61,6 +61,17 @@ cd NetLights
 
 The script runs the checks, builds the app, installs it to `/Applications/Net Lights.app` and opens it.
 
+### Updates
+
+The app checks the GitHub releases once a day. When a new version is available, the menu shows **Install Update**. Right-click a light for these controls:
+
+- **Check for Updates** checks now and asks before it installs.
+- **Update Automatically** installs new versions without asking. The app then restarts. It is off by default.
+
+An update downloads the release DMG, checks that it holds this app with a valid signature, replaces the app in its folder, and restarts it. Only the downloaded app checks for updates. An app built from source does not.
+
+Versions before 1.0.2 cannot update themselves. Install 1.0.2 by hand once.
+
 ### Permissions after an update
 
 Net Lights is not signed with an Apple Developer ID. macOS links each permission to the exact build, so it asks again after **every update**. When you click the Tailscale light with Bartender installed, macOS asks whether Net Lights may control Bartender. Click **OK**. If you clicked **Don't Allow**, turn Net Lights on again in **System Settings → Privacy & Security → Automation**.
